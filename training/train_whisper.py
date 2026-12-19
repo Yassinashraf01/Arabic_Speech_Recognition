@@ -38,7 +38,11 @@ def build_split(role, splits_csv, max_clips=None):
 
 
 class ClipDataset(torch.utils.data.Dataset):
-    """Returns raw audio + cleaned text; features are computed per batch in the collator."""
+    """Returns raw audio + cleaned text; features are computed per batch in the collator.
+
+    A few clips cannot be decoded (e.g. "No audio frame"). Those are skipped by falling
+    back to the next clip, and the index is printed so it can be reported.
+    """
 
     def __init__(self, ds):
         self.ds = ds
@@ -47,8 +51,18 @@ class ClipDataset(torch.utils.data.Dataset):
         return len(self.ds)
 
     def __getitem__(self, i):
-        ex = self.ds[i]
-        return {"array": ex["audio"]["array"], "text": raw_text(ex["transcription"])}
+        n = len(self.ds)
+        for k in range(5):
+            j = (i + k) % n
+            try:
+                ex = self.ds[j]
+                arr = ex["audio"]["array"]
+                if len(arr) < 1600:
+                    raise ValueError("clip shorter than 0.1 s")
+                return {"array": arr, "text": raw_text(ex["transcription"])}
+            except Exception as e:
+                print(f"[skip] clip {j} unreadable: {type(e).__name__}", flush=True)
+        raise RuntimeError(f"5 unreadable clips in a row starting at {i}")
 
 
 @dataclass
