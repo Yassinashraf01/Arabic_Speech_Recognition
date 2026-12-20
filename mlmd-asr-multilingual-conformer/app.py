@@ -13,8 +13,7 @@ import streamlit as st
 
 from mlmd_asr.decode import Transcriber
 from mlmd_asr.text import script
-
-RELEASE = os.environ.get("ASR_RELEASE", "release")
+RELEASE = os.environ.get("ASR_RELEASE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "release"))
 BEAM, GREEDY = "Beam search + language model", "Greedy CTC (fastest)"
 CSS = """<style>
 .asr {font-size:1.5rem; line-height:2.3; padding:16px; border:1px solid #8884; border-radius:8px}
