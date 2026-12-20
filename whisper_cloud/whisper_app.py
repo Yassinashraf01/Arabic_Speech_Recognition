@@ -117,7 +117,7 @@ def show(res):
     a, b, c = st.columns(3)
     conf = res["confidence"]
     a.metric("Confidence", f"{conf:.0%}" if conf is not None else "n/a",
-             help="Average probability of the chosen words. Only shown for fast (greedy) decoding.")
+             help="Typical probability the model gave to each word piece it wrote (geometric mean). Works in both Fast and Careful modes.")
     b.metric("Audio length", f"{res['audio_seconds']:.1f} s")
     c.metric("Processing time", f"{res['seconds']:.1f} s")
     st.text_area("Plain text (select and copy)", res["text"], height=100)

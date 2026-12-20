@@ -95,14 +95,15 @@ class WhisperTranscriber:
                 max_new_tokens=max_new_tokens_for(len(chunk) / SAMPLE_RATE),
                 return_dict_in_generate=True, output_scores=True)
         text = self.processor.batch_decode(out.sequences, skip_special_tokens=True)[0].strip()
-        confidence = None
-        if num_beams == 1:                      # rough score: mean probability of the chosen tokens
-            try:
-                probs = torch.exp(self.model.compute_transition_scores(
-                    out.sequences, out.scores, normalize_logits=True))[0]
-                confidence = float(probs.float().mean())
-            except Exception:
-                confidence = None
+        confidence = None                       # typical probability per word piece: exp(mean log-probability)
+        try:
+            if num_beams == 1:
+                logp = self.model.compute_transition_scores(out.sequences, out.scores, normalize_logits=True)[0]
+                confidence = float(torch.exp(logp.float().mean()))
+            else:                               # beam search already stores the winner's length-normalised log-probability
+                confidence = float(torch.exp(out.sequences_scores[0].float()))
+        except Exception:
+            confidence = None
         return text, confidence
 
     def transcribe(self, audio_path, num_beams=1, trim_repeats=True):
