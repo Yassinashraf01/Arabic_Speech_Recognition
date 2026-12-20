@@ -1,0 +1,13 @@
+torch>=2.2
+torchaudio>=2.2
+sentencepiece>=0.2
+soundfile>=0.12.1
+numpy
+scipy
+matplotlib
+streamlit>=1.40
+# only for data preparation and the Whisper reference
+huggingface_hub
+pyarrow
+pandas
+transformers

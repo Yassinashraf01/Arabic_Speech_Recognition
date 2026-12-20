@@ -1,0 +1,25 @@
+{
+  "parameters": 30073296,
+  "train_hours": 200.68083522569444,
+  "utterances": 143162,
+  "vocab": 1000,
+  "tokens": "bpe",
+  "char_space": "natural",
+  "gpus": 2,
+  "args": {
+    "data": "/tmp/data",
+    "out": "runs/main",
+    "hours": 0,
+    "vocab": 1000,
+    "tokens": "bpe",
+    "char_space": "natural",
+    "epochs": 50,
+    "max_hours": 9.0,
+    "batch_seconds": 320,
+    "warmup": 6000,
+    "lr_factor": 1.5,
+    "average": 5,
+    "resume": "",
+    "model_json": "{}"
+  }
+}

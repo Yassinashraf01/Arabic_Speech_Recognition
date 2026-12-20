@@ -1,0 +1,1151 @@
+{
+ "info": {
+  "parameters": 30073296,
+  "train_hours": 200.68083522569444,
+  "utterances": 143162,
+  "vocab": 1000,
+  "tokens": "bpe",
+  "char_space": "natural",
+  "gpus": 2,
+  "args": {
+   "data": "/tmp/data",
+   "out": "runs/main",
+   "hours": 0,
+   "vocab": 1000,
+   "tokens": "bpe",
+   "char_space": "natural",
+   "epochs": 50,
+   "max_hours": 9.0,
+   "batch_seconds": 320,
+   "warmup": 6000,
+   "lr_factor": 1.5,
+   "average": 5,
+   "resume": "",
+   "model_json": "{}"
+  }
+ },
+ "data": {
+  "train_hours": {
+   "MGB3": 4.398442534722221,
+   "MGB5": 42.07352300347257,
+   "CV-ar": 32.35272000000053,
+   "Libri": 40.81510399305548,
+   "CV-fr": 20.182813993055547,
+   "SADA": 61.17805145833311
+  },
+  "dev_hours": {
+   "MGB3": 0.5142025000000002,
+   "MGB5": 0.20079359375000025,
+   "CV-ar": 0.29847,
+   "CV-fr": 0.3301900000000001,
+   "Libri": 0.356140295138889,
+   "SADA": 0.2841106597222221
+  },
+  "test_hours": {
+   "MGB3": 5.179564427083334,
+   "MGB5": 8.245171944444435,
+   "CV-ar": 3.0514927083333423,
+   "CV-fr": 2.4239555902777803,
+   "Libri-clean": 3.1768001388888862,
+   "Libri-other": 2.817715347222218,
+   "Casablanca": 6.86717717013888,
+   "Mixat-CS": 3.0802232638888865,
+   "Egy-CS": 1.689284461805552,
+   "SADA": 2.5521585590277835
+  },
+  "failed": [
+   "Casablanca Jordan"
+  ]
+ },
+ "decoding": {
+  "ctc": 0.3,
+  "lm": 0.2,
+  "bonus": 0.0
+ },
+ "results": {
+  "MGB3": {
+   "overall": {
+    "utterances": 2467,
+    "hours": 5.18,
+    "WER": 50.781634429766456,
+    "CER": 24.245022838920967,
+    "WER_ortho": 49.978100176820796,
+    "WER_best_ref": 47.38125830266338,
+    "WER_greedy_ctc": 58.7074622973619,
+    "paper_WER": 35.2,
+    "rtf": 0.002797371236002382
+   },
+   "errors": {
+    "substitution_rate": 36.498761354252686,
+    "deletion_rate": 13.868486244513017,
+    "insertion_rate": 1.3907601373375635,
+    "substitution_causes": {
+     "different word": 68.5,
+     "prefix or suffix attached/missing": 15.8,
+     "long vowel written or dropped": 11.4,
+     "alif/ya/ta-marbuta/hamza spelling": 2.6,
+     "wrong script (partial or full transliteration)": 1.7,
+     "dialectal consonant (th/t, dh/d)": 0.1
+    },
+    "top_substitutions": [
+     [
+      "فيه",
+      "في",
+      160
+     ],
+     [
+      "إنت",
+      "أنت",
+      82
+     ],
+     [
+      "أ",
+      "أأ",
+      57
+     ],
+     [
+      "لاء",
+      "لا",
+      50
+     ],
+     [
+      "اللا",
+      "ال",
+      45
+     ],
+     [
+      "يعنى",
+      "يعني",
+      42
+     ],
+     [
+      "آ",
+      "أأ",
+      31
+     ],
+     [
+      "لإن",
+      "لأن",
+      22
+     ],
+     [
+      "آ",
+      "أ",
+      21
+     ],
+     [
+      "وفيه",
+      "وفي",
+      19
+     ],
+     [
+      "برضو",
+      "برضه",
+      19
+     ],
+     [
+      "لأ",
+      "لا",
+      18
+     ]
+    ]
+   }
+  },
+  "MGB5": {
+   "overall": {
+    "utterances": 5752,
+    "hours": 8.25,
+    "WER": 64.83686693571306,
+    "CER": 32.80889959223885,
+    "WER_ortho": 64.34803615074178,
+    "WER_greedy_ctc": 71.10072187801967,
+    "paper_WER": 61.3,
+    "rtf": 0.0031943988398669674
+   },
+   "errors": {
+    "substitution_rate": 41.2834650144944,
+    "deletion_rate": 21.359347467742854,
+    "insertion_rate": 2.194054453475814,
+    "substitution_causes": {
+     "different word": 71.8,
+     "prefix or suffix attached/missing": 14.0,
+     "long vowel written or dropped": 12.7,
+     "alif/ya/ta-marbuta/hamza spelling": 0.9,
+     "dialectal consonant (th/t, dh/d)": 0.5,
+     "wrong script (partial or full transliteration)": 0.0
+    },
+    "top_substitutions": [
+     [
+      "اللي",
+      "لي",
+      123
+     ],
+     [
+      "لي",
+      "اللي",
+      102
+     ],
+     [
+      "غدي",
+      "غادي",
+      81
+     ],
+     [
+      "أ",
+      "أه",
+      81
+     ],
+     [
+      "الي",
+      "اللي",
+      80
+     ],
+     [
+      "هد",
+      "هاد",
+      79
+     ],
+     [
+      "الي",
+      "لي",
+      64
+     ],
+     [
+      "دبا",
+      "دابا",
+      49
+     ],
+     [
+      "وحد",
+      "واحد",
+      48
+     ],
+     [
+      "@@@ضوضاء",
+      "@@@فراغ",
+      47
+     ],
+     [
+      "@@@فراغ",
+      "@@@ضوضاء",
+      39
+     ],
+     [
+      "حاجة",
+      "حاجه",
+      27
+     ]
+    ]
+   }
+  },
+  "CV-ar": {
+   "overall": {
+    "utterances": 2500,
+    "hours": 3.05,
+    "WER": 28.197154629557645,
+    "CER": 11.106751624344769,
+    "WER_ortho": 27.209826634533158,
+    "WER_greedy_ctc": 39.00334292155796,
+    "paper_WER": null,
+    "rtf": 0.0024786577198672513
+   },
+   "gender": {
+    "m": {
+     "WER": 28.169014084507044,
+     "CER": 11.473113258378534,
+     "utterances": 1090,
+     "words": 5609
+    },
+    "unknown": {
+     "WER": 31.27580106152939,
+     "CER": 12.209325515535879,
+     "utterances": 1005,
+     "words": 5087
+    },
+    "f": {
+     "WER": 21.042916474388555,
+     "CER": 7.605477424130274,
+     "utterances": 405,
+     "words": 2167
+    }
+   },
+   "age": {
+    "thirties": {
+     "WER": 29.255056734089788,
+     "CER": 11.711532730704281,
+     "utterances": 395,
+     "words": 2027
+    },
+    "twenties": {
+     "WER": 25.719267654751526,
+     "CER": 10.439007309493588,
+     "utterances": 882,
+     "words": 4588
+    },
+    "unknown": {
+     "WER": 30.533462657613967,
+     "CER": 11.76146644638502,
+     "utterances": 1014,
+     "words": 5155
+    },
+    "fourties": {
+     "WER": 18.658280922431867,
+     "CER": 6.5615679590967195,
+     "utterances": 83,
+     "words": 477
+    },
+    "teens": {
+     "WER": 32.421875,
+     "CER": 12.77357739753283,
+     "utterances": 108,
+     "words": 512
+    }
+   },
+   "errors": {
+    "substitution_rate": 23.40822514187981,
+    "deletion_rate": 3.2962761408691597,
+    "insertion_rate": 1.492653346808676,
+    "substitution_causes": {
+     "different word": 54.1,
+     "long vowel written or dropped": 17.8,
+     "prefix or suffix attached/missing": 13.5,
+     "wrong script (partial or full transliteration)": 9.7,
+     "alif/ya/ta-marbuta/hamza spelling": 4.1,
+     "dialectal consonant (th/t, dh/d)": 0.8
+    },
+    "top_substitutions": [
+     [
+      "ان",
+      "أن",
+      7
+     ],
+     [
+      "هو",
+      "وهو",
+      4
+     ],
+     [
+      "الى",
+      "إلى",
+      4
+     ],
+     [
+      "أن",
+      "un",
+      4
+     ],
+     [
+      "الرضا",
+      "الرضى",
+      4
+     ],
+     [
+      "ابن",
+      "بن",
+      3
+     ],
+     [
+      "يبق",
+      "يبقى",
+      3
+     ],
+     [
+      "انا",
+      "أنا",
+      3
+     ],
+     [
+      "سبعا",
+      "سبع",
+      2
+     ],
+     [
+      "إحتمال",
+      "احتمال",
+      2
+     ],
+     [
+      "وحده",
+      "وحدة",
+      2
+     ],
+     [
+      "من",
+      "m",
+      2
+     ]
+    ]
+   }
+  },
+  "CV-fr": {
+   "overall": {
+    "utterances": 1500,
+    "hours": 2.42,
+    "WER": 40.64055123133852,
+    "CER": 16.511919980264192,
+    "WER_ortho": 40.64055123133852,
+    "WER_greedy_ctc": 51.46739823912211,
+    "paper_WER": 18.2,
+    "rtf": 0.0027414707277100413
+   },
+   "gender": {
+    "unknown": {
+     "WER": 40.43711931207452,
+     "CER": 16.5045975563673,
+     "utterances": 1322,
+     "words": 13955
+    },
+    "m": {
+     "WER": 42.07885304659498,
+     "CER": 16.886409736308316,
+     "utterances": 145,
+     "words": 1395
+    },
+    "f": {
+     "WER": 43.20987654320987,
+     "CER": 15.263157894736842,
+     "utterances": 33,
+     "words": 324
+    }
+   },
+   "age": {
+    "unknown": {
+     "WER": 40.44492285611769,
+     "CER": 16.49493637361113,
+     "utterances": 1320,
+     "words": 13935
+    },
+    "thirties": {
+     "WER": 44.18604651162791,
+     "CER": 16.49484536082474,
+     "utterances": 32,
+     "words": 301
+    },
+    "twenties": {
+     "WER": 39.54703832752613,
+     "CER": 16.72312904219279,
+     "utterances": 59,
+     "words": 574
+    }
+   },
+   "errors": {
+    "substitution_rate": 32.0148015822381,
+    "deletion_rate": 5.9844328186806175,
+    "insertion_rate": 2.6413168304198034,
+    "substitution_causes": {
+     "different word": 77.7,
+     "prefix or suffix attached/missing": 22.1,
+     "wrong script (partial or full transliteration)": 0.2
+    },
+    "top_substitutions": [
+     [
+      "et",
+      "est",
+      24
+     ],
+     [
+      "l",
+      "la",
+      21
+     ],
+     [
+      "est",
+      "et",
+      17
+     ],
+     [
+      "ces",
+      "ses",
+      14
+     ],
+     [
+      "aux",
+      "au",
+      13
+     ],
+     [
+      "du",
+      "de",
+      11
+     ],
+     [
+      "de",
+      "des",
+      10
+     ],
+     [
+      "ce",
+      "se",
+      10
+     ],
+     [
+      "ses",
+      "ces",
+      9
+     ],
+     [
+      "le",
+      "de",
+      8
+     ],
+     [
+      "deux",
+      "de",
+      7
+     ],
+     [
+      "un",
+      "en",
+      7
+     ]
+    ]
+   }
+  },
+  "Libri-clean": {
+   "overall": {
+    "utterances": 1494,
+    "hours": 3.12,
+    "WER": 16.558772304557852,
+    "CER": 6.172158477983721,
+    "WER_ortho": 16.558772304557852,
+    "WER_greedy_ctc": 23.01271729486379,
+    "paper_WER": 8.6,
+    "rtf": 0.0024372959281302453
+   },
+   "errors": {
+    "substitution_rate": 13.08205448391443,
+    "deletion_rate": 1.6693503335414543,
+    "insertion_rate": 1.8073674871019685,
+    "substitution_causes": {
+     "different word": 80.7,
+     "prefix or suffix attached/missing": 19.2,
+     "wrong script (partial or full transliteration)": 0.1
+    },
+    "top_substitutions": [
+     [
+      "in",
+      "and",
+      54
+     ],
+     [
+      "and",
+      "in",
+      47
+     ],
+     [
+      "a",
+      "the",
+      18
+     ],
+     [
+      "is",
+      "as",
+      13
+     ],
+     [
+      "the",
+      "a",
+      13
+     ],
+     [
+      "our",
+      "are",
+      11
+     ],
+     [
+      "of",
+      "a",
+      11
+     ],
+     [
+      "that",
+      "the",
+      8
+     ],
+     [
+      "it",
+      "at",
+      8
+     ],
+     [
+      "an",
+      "and",
+      8
+     ],
+     [
+      "and",
+      "an",
+      8
+     ],
+     [
+      "to",
+      "too",
+      7
+     ]
+    ]
+   }
+  },
+  "Libri-other": {
+   "overall": {
+    "utterances": 1496,
+    "hours": 2.78,
+    "WER": 31.63829397766795,
+    "CER": 14.400181045395719,
+    "WER_ortho": 31.63829397766795,
+    "WER_greedy_ctc": 39.615595826468976,
+    "paper_WER": 16.5,
+    "rtf": 0.0027603885586215157
+   },
+   "errors": {
+    "substitution_rate": 25.107084019769356,
+    "deletion_rate": 3.8843126487278052,
+    "insertion_rate": 2.6468973091707855,
+    "substitution_causes": {
+     "different word": 84.4,
+     "prefix or suffix attached/missing": 15.1,
+     "wrong script (partial or full transliteration)": 0.5
+    },
+    "top_substitutions": [
+     [
+      "and",
+      "in",
+      45
+     ],
+     [
+      "in",
+      "and",
+      38
+     ],
+     [
+      "the",
+      "a",
+      38
+     ],
+     [
+      "a",
+      "the",
+      19
+     ],
+     [
+      "the",
+      "to",
+      19
+     ],
+     [
+      "gordon",
+      "garden",
+      17
+     ],
+     [
+      "is",
+      "as",
+      14
+     ],
+     [
+      "into",
+      "to",
+      10
+     ],
+     [
+      "i",
+      "a",
+      9
+     ],
+     [
+      "this",
+      "the",
+      9
+     ],
+     [
+      "that",
+      "the",
+      8
+     ],
+     [
+      "their",
+      "the",
+      8
+     ]
+    ]
+   }
+  },
+  "Casablanca": {
+   "overall": {
+    "utterances": 5968,
+    "hours": 6.85,
+    "WER": 74.56942504917639,
+    "CER": 35.38240953618553,
+    "WER_ortho": 72.11586107482319,
+    "WER_greedy_ctc": 79.52910791777407,
+    "paper_WER": null,
+    "rtf": 0.0037685666544495823
+   },
+   "dialect": {
+    "Algeria": {
+     "WER": 83.83482311469218,
+     "CER": 39.66023695290316,
+     "utterances": 843,
+     "words": 7943
+    },
+    "Egypt": {
+     "WER": 71.95965987739767,
+     "CER": 36.94012938316371,
+     "utterances": 845,
+     "words": 10114
+    },
+    "Mauritania": {
+     "WER": 88.31026585681569,
+     "CER": 50.90956228665255,
+     "utterances": 953,
+     "words": 10043
+    },
+    "Morocco": {
+     "WER": 71.33539593611506,
+     "CER": 30.32926532457147,
+     "utterances": 1045,
+     "words": 11959
+    },
+    "Palestine": {
+     "WER": 68.88687166685578,
+     "CER": 29.423090636810954,
+     "utterances": 667,
+     "words": 8813
+    },
+    "UAE": {
+     "WER": 59.59808388830471,
+     "CER": 23.406478578892372,
+     "utterances": 813,
+     "words": 8559
+    },
+    "Yemen": {
+     "WER": 78.02749290857517,
+     "CER": 36.58405534287058,
+     "utterances": 802,
+     "words": 9166
+    }
+   },
+   "gender": {
+    "unknown": {
+     "WER": 83.39920948616601,
+     "CER": 40.5974025974026,
+     "utterances": 103,
+     "words": 759
+    },
+    "f": {
+     "WER": 76.61461238148355,
+     "CER": 36.03838117361411,
+     "utterances": 1602,
+     "words": 17930
+    },
+    "m": {
+     "WER": 73.66410620355681,
+     "CER": 35.05166709307015,
+     "utterances": 4263,
+     "words": 47908
+    }
+   },
+   "errors": {
+    "substitution_rate": 52.239590371938675,
+    "deletion_rate": 20.781716894154393,
+    "insertion_rate": 1.5481177830833222,
+    "substitution_causes": {
+     "different word": 76.9,
+     "prefix or suffix attached/missing": 10.3,
+     "long vowel written or dropped": 9.0,
+     "alif/ya/ta-marbuta/hamza spelling": 3.3,
+     "wrong script (partial or full transliteration)": 0.3,
+     "dialectal consonant (th/t, dh/d)": 0.2
+    },
+    "top_substitutions": [
+     [
+      "انا",
+      "أنا",
+      145
+     ],
+     [
+      "و",
+      "أو",
+      128
+     ],
+     [
+      "لا",
+      "ولا",
+      109
+     ],
+     [
+      "احنا",
+      "إحنا",
+      58
+     ],
+     [
+      "لي",
+      "اللي",
+      50
+     ],
+     [
+      "الله",
+      "والله",
+      41
+     ],
+     [
+      "ان",
+      "إن",
+      41
+     ],
+     [
+      "اللي",
+      "إللي",
+      37
+     ],
+     [
+      "شاء",
+      "إنشاء",
+      35
+     ],
+     [
+      "انت",
+      "أنت",
+      33
+     ],
+     [
+      "الي",
+      "اللي",
+      33
+     ],
+     [
+      "آن",
+      "أنا",
+      32
+     ]
+    ]
+   }
+  },
+  "Mixat-CS": {
+   "overall": {
+    "utterances": 816,
+    "hours": 3.08,
+    "WER": 57.53115405454217,
+    "CER": 26.99023487131085,
+    "WER_ortho": 55.71157666606466,
+    "TW": 57.174462705436156,
+    "CMI": 11.588728634740407,
+    "latin_word_recall": 12.105473431881743,
+    "WER_greedy_ctc": 64.3760158930829,
+    "paper_WER": null,
+    "rtf": 0.0022168434500520256
+   },
+   "errors": {
+    "substitution_rate": 43.47570886761785,
+    "deletion_rate": 11.698573234603575,
+    "insertion_rate": 2.3568719523207515,
+    "substitution_causes": {
+     "different word": 51.9,
+     "wrong script (partial or full transliteration)": 22.0,
+     "prefix or suffix attached/missing": 13.2,
+     "long vowel written or dropped": 9.5,
+     "alif/ya/ta-marbuta/hamza spelling": 3.2,
+     "dialectal consonant (th/t, dh/d)": 0.1
+    },
+    "top_substitutions": [
+     [
+      "شي",
+      "شيء",
+      87
+     ],
+     [
+      "okay",
+      "أوكي",
+      83
+     ],
+     [
+      "انا",
+      "أنا",
+      24
+     ],
+     [
+      "إن",
+      "أن",
+      19
+     ],
+     [
+      "اللي",
+      "لي",
+      18
+     ],
+     [
+      "okay",
+      "أوكيع",
+      15
+     ],
+     [
+      "لأنه",
+      "لأن",
+      15
+     ],
+     [
+      "فيه",
+      "في",
+      13
+     ],
+     [
+      "oh",
+      "أو",
+      12
+     ],
+     [
+      "نحن",
+      "إحنا",
+      11
+     ],
+     [
+      "إنه",
+      "إن",
+      10
+     ],
+     [
+      "في",
+      "فيها",
+      10
+     ]
+    ]
+   }
+  },
+  "Egy-CS": {
+   "overall": {
+    "utterances": 1199,
+    "hours": 1.69,
+    "WER": 71.68130248061021,
+    "CER": 44.141168729278974,
+    "WER_ortho": 67.88026408563553,
+    "TW": 71.36722004999679,
+    "CMI": 21.738300654015642,
+    "latin_word_recall": 6.0606060606060606,
+    "WER_greedy_ctc": 76.55919492340234,
+    "paper_WER": null,
+    "rtf": 0.0036290941232127306
+   },
+   "errors": {
+    "substitution_rate": 50.97109159669252,
+    "deletion_rate": 17.627075187487982,
+    "insertion_rate": 3.083135696429716,
+    "substitution_causes": {
+     "different word": 50.9,
+     "wrong script (partial or full transliteration)": 31.2,
+     "prefix or suffix attached/missing": 7.7,
+     "alif/ya/ta-marbuta/hamza spelling": 5.3,
+     "long vowel written or dropped": 4.9,
+     "dialectal consonant (th/t, dh/d)": 0.0
+    },
+    "top_substitutions": [
+     [
+      "انا",
+      "أنا",
+      35
+     ],
+     [
+      "okay",
+      "أوكي",
+      34
+     ],
+     [
+      "فى",
+      "في",
+      31
+     ],
+     [
+      "ان",
+      "إن",
+      29
+     ],
+     [
+      "أن",
+      "إن",
+      26
+     ],
+     [
+      "يعنى",
+      "يعني",
+      24
+     ],
+     [
+      "لأ",
+      "لا",
+      24
+     ],
+     [
+      "او",
+      "أو",
+      23
+     ],
+     [
+      "انت",
+      "أنت",
+      23
+     ],
+     [
+      "اللى",
+      "اللي",
+      18
+     ],
+     [
+      "أيه",
+      "إيه",
+      18
+     ],
+     [
+      "فيه",
+      "في",
+      13
+     ]
+    ]
+   }
+  },
+  "SADA": {
+   "overall": {
+    "utterances": 2269,
+    "hours": 2.55,
+    "WER": 44.00275103163686,
+    "CER": 18.890501045808286,
+    "WER_ortho": 41.71939477303989,
+    "WER_greedy_ctc": 52.79229711141678,
+    "paper_WER": null,
+    "rtf": 0.0034059874112825693
+   },
+   "dialect": {
+    "Najdi": {
+     "WER": 43.3658286300667,
+     "CER": 18.775227043390515,
+     "utterances": 1028,
+     "words": 9745
+    },
+    "Khaliji": {
+     "WER": 43.63665287941457,
+     "CER": 18.74355305626726,
+     "utterances": 680,
+     "words": 6286
+    },
+    "Hijazi": {
+     "WER": 44.98803509704866,
+     "CER": 19.294798318869056,
+     "utterances": 381,
+     "words": 3761
+    },
+    "Egyptian": {
+     "WER": 58.455882352941174,
+     "CER": 29.152413530976816,
+     "utterances": 66,
+     "words": 544
+    },
+    "ModernStandardArabic": {
+     "WER": 40.57971014492754,
+     "CER": 15.151515151515152,
+     "utterances": 94,
+     "words": 1311
+    }
+   },
+   "gender": {
+    "m": {
+     "WER": 44.807105190119344,
+     "CER": 19.50187649266462,
+     "utterances": 1837,
+     "words": 18015
+    },
+    "f": {
+     "WER": 40.18445322793149,
+     "CER": 15.93804920913884,
+     "utterances": 432,
+     "words": 3795
+    }
+   },
+   "age": {
+    "Adult": {
+     "WER": 43.83410226835832,
+     "CER": 18.869992889310264,
+     "utterances": 2145,
+     "words": 20808
+    },
+    "Elderly": {
+     "WER": 42.493946731234864,
+     "CER": 16.34280019930244,
+     "utterances": 91,
+     "words": 826
+    }
+   },
+   "errors": {
+    "substitution_rate": 32.27418615314076,
+    "deletion_rate": 9.578175149014214,
+    "insertion_rate": 2.1503897294818892,
+    "substitution_causes": {
+     "different word": 62.7,
+     "prefix or suffix attached/missing": 17.4,
+     "long vowel written or dropped": 13.3,
+     "alif/ya/ta-marbuta/hamza spelling": 6.3,
+     "dialectal consonant (th/t, dh/d)": 0.3,
+     "wrong script (partial or full transliteration)": 0.0
+    },
+    "top_substitutions": [
+     [
+      "إللي",
+      "اللي",
+      44
+     ],
+     [
+      "أنت",
+      "إنت",
+      32
+     ],
+     [
+      "انا",
+      "أنا",
+      21
+     ],
+     [
+      "شي",
+      "شيء",
+      20
+     ],
+     [
+      "هذه",
+      "هذي",
+      18
+     ],
+     [
+      "شيء",
+      "شي",
+      18
+     ],
+     [
+      "هذي",
+      "هذه",
+      18
+     ],
+     [
+      "اللي",
+      "إللي",
+      16
+     ],
+     [
+      "انت",
+      "إنت",
+      15
+     ],
+     [
+      "ايش",
+      "إيش",
+      11
+     ],
+     [
+      "ام",
+      "أم",
+      11
+     ],
+     [
+      "كده",
+      "كذا",
+      9
+     ]
+    ]
+   }
+  }
+ }
+}
