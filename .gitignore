@@ -35,3 +35,7 @@ outputs/
 Thumbs.db
 .vscode/
 .idea/
+
+model/
+model_tmp/
+results_local/smoke*
