@@ -198,22 +198,6 @@ Defaults: `openai/whisper-small`, 4 epochs, learning rate 1e-5, batch size 8 wit
 
 ---
 
-## Status
-
-**Multilingual Conformer**
-- [x] Data preparation, training and evaluation
-- [x] Error analysis and breakdown by dialect, gender and age
-- [x] Streamlit demo
-
-**Fine-tuned Whisper**
-- [x] Dataset splits and text normalisation
-- [x] Zero-shot baseline
-- [x] Fine-tuning script
-- [ ] Fine-tuned model and results
-- [ ] Error analysis
-
-**Both**
-- [ ] Demo video
 
 ## Data licences
 
