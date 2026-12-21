@@ -8,7 +8,7 @@ Phase 2 of our speech recognition project: two approaches to dialectal Arabic AS
 | Idea | One model for Arabic, English and French, trained from scratch | Adapt a pretrained Whisper model to dialectal Arabic |
 | Main training data | 200.7 h from six corpora | Casablanca, 8 dialects |
 | Code | [`mlmd-asr-multilingual-conformer/`](mlmd-asr-multilingual-conformer) | repository root |
-| Demo | Streamlit app | – |
+| Demo | Streamlit app | Streamlit app |
 
 **Team:** Nada Wael (8837), Nour Ahmed (8822), Yassin Ashraf (8870), Omar Khaled (8999)
 
