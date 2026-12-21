@@ -124,16 +124,18 @@ class WhisperTranscriber:
             text = self.processor.batch_decode(seqs, skip_special_tokens=True)[0].strip()
             try:
                 confidence = self._confidence(feats, seqs)
-            except Exception:
+            except Exception as e:
                 import traceback
-                traceback.print_exc()                           # shows in the Streamlit log; the page shows n/a
+                traceback.print_exc()                           # shows in the Streamlit log
                 confidence = None
+                self.last_conf_error = f"{type(e).__name__}: {e}"[:300]
         return text, confidence
 
     def transcribe(self, audio_path, num_beams=1, trim_repeats=True):
         started = time.time()
         audio = load_audio(audio_path)
         texts, confs = [], []
+        self.last_conf_error = None
         for chunk in split_audio(audio):
             text, conf = self._decode_chunk(chunk, num_beams)
             texts.append(text)
@@ -144,6 +146,7 @@ class WhisperTranscriber:
             text = collapse_repeats(text)
         return {"text": text,
                 "confidence": sum(confs) / len(confs) if confs else None,
+                "confidence_error": getattr(self, "last_conf_error", None),
                 "audio_seconds": len(audio) / SAMPLE_RATE,
                 "seconds": time.time() - started}
 

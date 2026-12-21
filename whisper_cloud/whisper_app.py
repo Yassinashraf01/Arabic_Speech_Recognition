@@ -120,6 +120,8 @@ def show(res):
              help="Typical probability the model gave to each word piece it wrote (geometric mean). Works in both Fast and Careful modes.")
     b.metric("Audio length", f"{res['audio_seconds']:.1f} s")
     c.metric("Processing time", f"{res['seconds']:.1f} s")
+    if conf is None:
+        st.caption("Confidence unavailable: " + (res.get("confidence_error") or "no text pieces were scored"))
     st.text_area("Plain text (select and copy)", res["text"], height=100)
 
 
@@ -138,6 +140,7 @@ def main():
         st.markdown('<table class="wer"><tr><th></th><th>Zero-shot</th><th>Fine-tuned</th></tr>' + rows + "</table>",
                     unsafe_allow_html=True)
         st.caption("North African dialects remain the hardest. Research and coursework use only.")
+        st.caption("build: confidence-v3")
 
     if not model_ready(MODEL):
         st.error(f"No model found at '{MODEL}'. Put the fine-tuned weights in that folder, "
