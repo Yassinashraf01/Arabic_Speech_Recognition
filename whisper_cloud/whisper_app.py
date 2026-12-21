@@ -14,7 +14,7 @@ import tempfile
 import pandas as pd
 import streamlit as st
 
-from models.whisper_backend import WhisperTranscriber
+from whisper_backend import WhisperTranscriber
 
 HUB_ID = "Yassinashraf-01/whisper-small-casablanca"
 
@@ -140,7 +140,7 @@ def main():
         st.markdown('<table class="wer"><tr><th></th><th>Zero-shot</th><th>Fine-tuned</th></tr>' + rows + "</table>",
                     unsafe_allow_html=True)
         st.caption("North African dialects remain the hardest. Research and coursework use only.")
-        st.caption("build: v4")
+        st.caption("build: v5")
 
     if not model_ready(MODEL):
         st.error(f"No model found at '{MODEL}'. Put the fine-tuned weights in that folder, "
