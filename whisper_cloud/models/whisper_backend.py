@@ -85,57 +85,37 @@ class WhisperTranscriber:
         self.model = WhisperForConditionalGeneration.from_pretrained(model_dir, dtype=dtype)
         self.model = self.model.to(self.device).eval()
 
-    def _confidence(self, feats, seqs):
-        """Typical probability of each text word piece: exp(mean log-probability), measured by re-scoring the
-        finished sentence with the model. This works the same for greedy and beam search, whatever
-        generate() returns."""
-        torch = self.torch
-        eos = self.model.config.eos_token_id            # text word pieces have ids below the special tokens
-        start = self.model.config.decoder_start_token_id
-        seq = seqs[0]
-        if int(seq[0]) != start:
-            seq = torch.cat([seq.new_tensor([start]), seq])
-        prompt = 1
-        while prompt < len(seq) and int(seq[prompt]) >= eos:    # language / task / no-timestamps tokens
-            prompt += 1
-        if prompt >= len(seq):
-            return None
-        out = self.model(input_features=feats, decoder_input_ids=seq[:-1].unsqueeze(0))
-        logp = torch.log_softmax(out.logits[0].float(), dim=-1)
-        targets = seq[1:]
-        picked = logp.gather(1, targets.unsqueeze(1)).squeeze(1)
-        keep = torch.zeros_like(picked, dtype=torch.bool)
-        keep[prompt - 1:] = True                                # targets after the prompt
-        keep &= targets < eos                                   # text pieces only
-        if not bool(keep.any()):
-            return None
-        return float(torch.exp(picked[keep].mean()))
-
     def _decode_chunk(self, chunk, num_beams):
         torch = self.torch
         feats = self.processor(chunk, sampling_rate=SAMPLE_RATE, return_tensors="pt").input_features
         feats = feats.to(self.device, self.model.dtype)
         with torch.no_grad():
-            seqs = self.model.generate(
+            out = self.model.generate(
                 feats, language="ar", task="transcribe", num_beams=num_beams,
-                max_new_tokens=max_new_tokens_for(len(chunk) / SAMPLE_RATE))
-            if not hasattr(seqs, "shape"):                      # a dict-like result: take its sequences
-                seqs = seqs["sequences"]
-            text = self.processor.batch_decode(seqs, skip_special_tokens=True)[0].strip()
-            try:
-                confidence = self._confidence(feats, seqs)
-            except Exception as e:
-                import traceback
-                traceback.print_exc()                           # shows in the Streamlit log
-                confidence = None
-                self.last_conf_error = f"{type(e).__name__}: {e}"[:300]
+                max_new_tokens=max_new_tokens_for(len(chunk) / SAMPLE_RATE),
+                return_dict_in_generate=True, output_scores=True)
+        text = self.processor.batch_decode(out.sequences, skip_special_tokens=True)[0].strip()
+        confidence = None                       # typical probability per word piece = exp(mean log-probability)
+        self.last_conf_error = None
+        try:
+            if num_beams == 1:
+                logp = self.model.compute_transition_scores(out.sequences, out.scores, normalize_logits=True)[0]
+                confidence = float(torch.exp(logp.float().mean()))
+            else:                               # beam search stores the winning sentence's mean log-probability
+                scores = getattr(out, "sequences_scores", None)
+                if scores is None:
+                    self.last_conf_error = "this transformers version returned no beam score"
+                else:
+                    confidence = float(torch.exp(scores[0].float()))
+        except Exception as e:                  # never let the confidence break a transcription
+            confidence = None
+            self.last_conf_error = f"{type(e).__name__}: {e}"[:200]
         return text, confidence
 
     def transcribe(self, audio_path, num_beams=1, trim_repeats=True):
         started = time.time()
         audio = load_audio(audio_path)
         texts, confs = [], []
-        self.last_conf_error = None
         for chunk in split_audio(audio):
             text, conf = self._decode_chunk(chunk, num_beams)
             texts.append(text)

@@ -117,11 +117,11 @@ def show(res):
     a, b, c = st.columns(3)
     conf = res["confidence"]
     a.metric("Confidence", f"{conf:.0%}" if conf is not None else "n/a",
-             help="Typical probability the model gave to each word piece it wrote (geometric mean). Works in both Fast and Careful modes.")
+             help="Typical probability the model gave to each word piece it wrote. In Careful mode it is approximate.")
     b.metric("Audio length", f"{res['audio_seconds']:.1f} s")
     c.metric("Processing time", f"{res['seconds']:.1f} s")
-    if conf is None:
-        st.caption("Confidence unavailable: " + (res.get("confidence_error") or "no text pieces were scored"))
+    if conf is None and res.get("confidence_error"):
+        st.caption("Confidence unavailable: " + str(res["confidence_error"]))
     st.text_area("Plain text (select and copy)", res["text"], height=100)
 
 
@@ -140,7 +140,7 @@ def main():
         st.markdown('<table class="wer"><tr><th></th><th>Zero-shot</th><th>Fine-tuned</th></tr>' + rows + "</table>",
                     unsafe_allow_html=True)
         st.caption("North African dialects remain the hardest. Research and coursework use only.")
-        st.caption("build: confidence-v3")
+        st.caption("build: v4")
 
     if not model_ready(MODEL):
         st.error(f"No model found at '{MODEL}'. Put the fine-tuned weights in that folder, "
